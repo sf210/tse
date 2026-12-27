@@ -61,6 +61,38 @@ Differences on Windows:
 uv tool uninstall termse
 ```
 
+## Configuration
+
+Settings are read from `~/.config/tse/settings.json` (`$XDG_CONFIG_HOME/tse/settings.json` if that is
+set; `C:\Users\<you>\.config\tse\settings.json` on Windows). tse creates the file when it first saves
+a preference, or you can create it yourself. Every setting is optional:
+
+```json
+{
+  "keys": "vi",
+  "format_cycle": ["$#,##0.00", "0%", "#,##0"],
+  "keymap": {
+    "leader": "<space>",
+    "normal": {"<leader>ff": "Go to sheet", "<leader>w": ":w"},
+    "visual": {"<leader>b": "Bold"},
+    "excel": {"<A-s>": "Sort descending"}
+  }
+}
+```
+
+- `keys`: `"vi"` (the default) or `"excel"`. `:set novi`, `:set vi` and the command palette (`Ctrl+P`)
+  save this for you; `--vi` and `--normie` override it for one session.
+- `format_cycle`: the Excel number formats that `Alt+F` cycles through.
+- `keymap`: your own shortcuts.
+  - `normal` and `visual` are for vi keys, and take key sequences in Vim notation (`<C-g>`, `<A-s>`,
+    `<leader>ff`). `leader` is `\` unless you set it.
+  - `excel` is for Excel-style keys, and takes single keys such as `<A-s>` or `ctrl+alt+g`.
+  - Each shortcut runs a command from the `Ctrl+P` palette, by its title. `normal` and `visual` can also
+    run a `:` command.
+
+After changing `keymap`, restart tse or run "Reload key mappings" from the palette. If the file isn't
+valid JSON, tse ignores all of it without a warning.
+
 ## Pulling upstream changes
 
 This is a fork of [NFiete/tse](https://github.com/NFiete/tse). `master` is an unmodified copy of the
