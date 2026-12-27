@@ -15,6 +15,7 @@ import io
 import os
 import signal
 import subprocess
+import sys
 from dataclasses import dataclass
 
 from ..model.refs import Rect
@@ -131,7 +132,7 @@ def run_in_terminal(cmd: str, data: bytes | None, env: dict, wait: bool = True) 
     if wait:
         print(f"\n[{cmd}: exit {rc}] Press Enter to return to tse", end="", flush=True)
         try:
-            with open("/dev/tty") as tty:
+            with open("CONIN$" if sys.platform == "win32" else "/dev/tty") as tty:
                 tty.readline()
         except OSError:
             pass

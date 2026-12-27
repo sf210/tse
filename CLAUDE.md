@@ -8,7 +8,7 @@ See README.md for user-facing features and compatibility limits.
 
 ## Environment
 
-- Python 3.11+, dependencies `textual` and `openpyxl` (optional `lxml`, `pyte`); tests also need
+- Python 3.11+, dependencies `textual`, `openpyxl` and `lxml` (optional `pyte`); tests also need
   `pytest` and `pytest-asyncio`.
 - Dependencies live in the project's uv-managed venv (`.venv`), not the system Python. Run Python as
   `.venv/bin/python`, or activate the venv first (`source .venv/bin/activate`) so that `python3` and
@@ -16,6 +16,8 @@ See README.md for user-facing features and compatibility limits.
 - Do not install packages, in the venv or system-wide. Ask the user if something is missing.
 - The user-level `tse` command is installed with `uv tool install --editable .`, in its own
   environment separate from `.venv`.
+- tse also runs on Windows: keep Unix-only modules (`fcntl`, `termios`, …) out of unguarded imports,
+  and don't assume `/bin/sh` or `/dev/tty`.
 - There is no build step and no linter configured.
 
 ## Commands

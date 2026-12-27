@@ -32,7 +32,29 @@ afterwards, run `uv tool update-shell` and open a new terminal.
 To work on tse itself, install it with `uv tool install --editable .` so that source changes take
 effect the next time it starts.
 
-To uninstall:
+### Windows (PowerShell)
+
+Install uv, open a new PowerShell window, then install tse from a clone of this repository:
+
+```powershell
+winget install --id=astral-sh.uv -e
+uv tool install .
+tse budget.xlsx
+```
+
+If PowerShell can't find `tse`, run `uv tool update-shell` and open a new window. Windows Terminal is
+recommended over the older console window.
+
+Differences on Windows:
+
+- `Ctrl+G` while editing opens the formula in Notepad unless `$env:VISUAL` or `$env:EDITOR` names
+  another editor (for example `code -w`). The side-by-side editor pane isn't available.
+- `:pipe` and `:!` commands run through `cmd.exe`, not PowerShell.
+- A workbook that is open in Excel can't be saved over until Excel closes it.
+- Windows Terminal uses some shortcuts itself (such as `Ctrl+V` and `Alt+arrows`). Unbind them in its
+  settings if you want tse to receive them.
+
+### Uninstalling
 
 ```
 uv tool uninstall termse

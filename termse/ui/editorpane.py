@@ -8,15 +8,14 @@ bar (still editing: Enter confirms); quitting with an error (vim's :cq) keeps th
 from __future__ import annotations
 
 import asyncio
-import fcntl
 import os
 import re
 import shlex
 import signal
 import struct
 import subprocess
+import sys
 import tempfile
-import termios
 
 from rich.segment import Segment
 from rich.style import Style
@@ -31,13 +30,18 @@ from textual.widgets import Label
 from .dialogs import DIALOG_CSS
 
 try:
+    import fcntl
+    import termios
+
     import pyte
-except ImportError:  # optional: without it the editor runs full-screen
+except ImportError:  # pyte is optional, and Windows has no ptys: the editor runs full-screen instead
     pyte = None
+
+WINDOWS = sys.platform == "win32"
 
 
 def editor_command() -> str:
-    return os.environ.get("VISUAL") or os.environ.get("EDITOR") or "vi"
+    return os.environ.get("VISUAL") or os.environ.get("EDITOR") or ("notepad" if WINDOWS else "vi")
 
 
 def write_temp(text: str) -> str:
@@ -49,7 +53,7 @@ def write_temp(text: str) -> str:
 
 def read_temp(path: str) -> str | None:
     try:
-        with open(path, encoding="utf-8") as f:
+        with open(path, encoding="utf-8-sig") as f:  # some Windows editors add a BOM
             return f.read().rstrip("\r\n")
     except (OSError, UnicodeDecodeError):
         return None
@@ -58,6 +62,13 @@ def read_temp(path: str) -> str | None:
 def argv_for(path: str) -> list[str]:
     """The editor command line; $EDITOR may carry arguments (`code -w`), so it goes through sh."""
     return ["/bin/sh", "-c", f"{editor_command()} {shlex.quote(path)}"]
+
+
+def run_editor(path: str) -> int:
+    """Run the editor on this terminal and wait for it; its exit status."""
+    if WINDOWS:  # through cmd.exe, which also finds .cmd launchers such as VS Code's
+        return subprocess.call(f'{editor_command()} "{path}"', shell=True)
+    return subprocess.call(argv_for(path))
 
 
 # ------------------------------------------------------------------ keys -> bytes
@@ -455,7 +466,7 @@ def edit_fullscreen(app, text: str) -> str | None:
     path = write_temp(text)
     try:
         with app.suspend():
-            rc = subprocess.call(argv_for(path))
+            rc = run_editor(path)
         if rc:
             app.notify(f"{editor_command()} exited with status {rc}: the edit was kept as it was",
                        markup=False)
