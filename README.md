@@ -18,6 +18,26 @@ tse --vi budget.xlsx     # vi-style keys
 - Reasonably fast
 - Runs in the terminal
 
+## Installation
+
+Requires Python 3.11+ and [uv](https://docs.astral.sh/uv/). From a clone of this repository:
+
+```
+uv tool install .
+```
+
+This installs the `tse` command in its own isolated environment. If your shell can't find `tse`
+afterwards, run `uv tool update-shell` and open a new terminal.
+
+To work on tse itself, install it with `uv tool install --editable .` so that source changes take
+effect the next time it starts.
+
+To uninstall:
+
+```
+uv tool uninstall termse
+```
+
 ## Screenshot
 
 ![Demo image so there is a picture of the app](screenshots/table.webp)
