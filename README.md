@@ -38,6 +38,33 @@ To uninstall:
 uv tool uninstall termse
 ```
 
+## Pulling upstream changes
+
+This is a fork of [NFiete/tse](https://github.com/NFiete/tse). `master` is an unmodified copy of the
+upstream `master`; this fork's own changes are on `custom`.
+
+In a fresh clone, add the upstream remote once:
+
+```
+git remote add upstream https://github.com/NFiete/tse.git
+```
+
+Then, to update:
+
+```
+git fetch upstream
+git switch master
+git merge --ff-only upstream/master
+git push origin master
+git switch custom
+git merge master
+git push origin custom
+```
+
+If the update changed the dependencies in `pyproject.toml`, reinstall with
+`uv tool install --editable --reinstall .` (leave out `--editable` for a regular install). A regular
+install needs this after every update, since it doesn't run from the source tree.
+
 ## Screenshot
 
 ![Demo image so there is a picture of the app](screenshots/table.webp)
