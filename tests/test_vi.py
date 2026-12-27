@@ -2,6 +2,7 @@
 import openpyxl
 import pytest
 
+from termse.__main__ import make_parser
 from termse import settings
 from termse.model.refs import parse_addr
 from termse.ui.app import TermSEApp
@@ -164,3 +165,15 @@ async def test_preference_is_remembered():
     assert settings.load()["keys"] == "vi"
     assert TermSEApp().vi is not None
     assert TermSEApp(vi=False).vi is None
+
+
+def test_vi_is_the_default(monkeypatch, tmp_path):
+    monkeypatch.setenv("XDG_CONFIG_HOME", str(tmp_path / "empty"))  # no saved preference
+    assert TermSEApp().vi is not None
+    settings.update(keys="excel")
+    assert TermSEApp().vi is None
+
+
+@pytest.mark.parametrize("argv, vi", [([], None), (["--vi"], True), (["--normie"], False), (["--no-vi"], False)])
+def test_key_flags(argv, vi):
+    assert make_parser().parse_args(argv).vi is vi

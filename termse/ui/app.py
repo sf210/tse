@@ -151,11 +151,11 @@ class TermSEApp(App):
     ]
 
     def __init__(self, path: str | None = None, sheet: str | None = None, vi: bool | None = None):
-        """vi: use vi-style keys; None means the saved preference."""
+        """vi: use vi-style keys; None means the saved preference (vi keys if there is none)."""
         super().__init__()
         prefs = settings.load()
         if vi is None:
-            vi = prefs.get("keys") == "vi"
+            vi = prefs.get("keys") != "excel"
         self.keymap = keymap.Keymap.from_settings(prefs)
         self.vi: ViKeys | None = ViKeys(self) if vi else None
         self.path_arg = path

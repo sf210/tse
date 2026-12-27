@@ -7,13 +7,14 @@ mostly compatible with xlsx files.
 tse budget.xlsx          # open a workbook
 tse new.xlsx             # start a new one (created on first Ctrl+S)
 tse data.csv             # CSV/TSV work too
-tse --vi budget.xlsx     # vi-style keys
+tse --normie budget.xlsx # Excel-style keys instead of vi-style
 ```
 
 ## About
 
 - Should be compatible with most excel workbooks
-- vi style keybindings (optional).
+- vi style keybindings by default. `--normie` uses Excel-style keys for one session; `:set novi`
+  switches to them for good (`Ctrl+P`, "Use vi keys" switches back).
 - Undo-tree style undo
 - Reasonably fast
 - Runs in the terminal

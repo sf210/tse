@@ -6,6 +6,7 @@ import pytest
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
 
+from termse import settings
 from termse.io.xlsx import new_workbook  # noqa: E402
 from termse.model.refs import parse_addr  # noqa: E402
 
@@ -36,8 +37,10 @@ class Sheetish:
 
 @pytest.fixture(autouse=True)
 def _isolated_settings(tmp_path_factory, monkeypatch):
-    """Never read or write the real ~/.config/tse/settings.json from tests."""
+    """Never read or write the real ~/.config/tse/settings.json from tests. Tests use Excel keys
+    unless they ask for vi keys, which are the default without a saved preference."""
     monkeypatch.setenv("XDG_CONFIG_HOME", str(tmp_path_factory.mktemp("config")))
+    settings.update(keys="excel")
 
 
 @pytest.fixture

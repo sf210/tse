@@ -1,7 +1,7 @@
 """Vi-style keys for the grid.
 
-Turned on with `tse --vi`, "Use vi keys" in the command palette, or `:set vi`; the choice is
-remembered in the settings file. The grid passes every key to `ViKeys.handle` first; keys it
+On by default. `tse --normie` starts with Excel-style keys for one session; `:set novi`, or "Use Excel
+keys" / "Use vi keys" in the command palette, switches and remembers the choice in the settings file. The grid passes every key to `ViKeys.handle` first; keys it
 doesn't claim (Enter, Tab, F2, Delete, Shift/Ctrl+arrows, Alt+…, most Ctrl+… shortcuts) keep their
 Excel meaning. Editing a cell is "insert mode": Esc there confirms the edit instead of cancelling it.
 

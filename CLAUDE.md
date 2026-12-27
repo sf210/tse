@@ -130,10 +130,11 @@ deliberate performance measure for large workbooks; keep it when touching those 
 ### UI (`ui/`)
 - `app.py` `TermSEApp`: key bindings, edit mode (including "point mode" where arrows insert
   references into a formula), clipboard, dialogs, status bar; calls into model functions.
-- `vi.py` `ViKeys`: optional vi-style keys (`app.vi`, None in Excel mode). `Grid.on_key` offers
+- `vi.py` `ViKeys`: vi-style keys, on by default (`app.vi`, None in Excel mode, e.g. `--normie`). `Grid.on_key` offers
   every key to `ViKeys.handle` first; unclaimed keys fall through to the Excel bindings. The
   preference is stored by `termse/settings.py` (`$XDG_CONFIG_HOME/tse/settings.json`); tests
-  point `XDG_CONFIG_HOME` at a temp dir (autouse fixture in `conftest.py`).
+  point `XDG_CONFIG_HOME` at a temp dir (autouse fixture in `conftest.py`)
+  with Excel keys saved as the preference, so pass `vi=True` to test vi keys.
 - `completion.py` `CompletionPopup`: the autocomplete list / argument hint under the formula bar,
   driven by `TermSEApp._update_completion` from `formula/complete.py` (`context`, `candidates`) and
   `formula/signatures.py`.

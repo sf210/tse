@@ -5,7 +5,7 @@ import argparse
 import sys
 
 
-def main(argv: list[str] | None = None) -> int:
+def make_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="tse",
         description="A terminal spreadsheet that reads and writes Excel (.xlsx/.xlsm) and CSV files.",
@@ -14,10 +14,14 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--sheet", help="sheet to show first")
     keys = parser.add_mutually_exclusive_group()
     keys.add_argument("--vi", dest="vi", action="store_true", default=None,
-                      help="use vi-style keys (hjkl, i to edit, : commands) for this session")
-    keys.add_argument("--no-vi", dest="vi", action="store_false", help="use Excel-style keys for this session")
+                      help="use vi-style keys (hjkl, i to edit, : commands) for this session; the default")
+    keys.add_argument("--normie", "--no-vi", dest="vi", action="store_false", help="use Excel-style keys for this session")
     parser.add_argument("--version", action="version", version="tse 0.1.0")
-    args = parser.parse_args(argv)
+    return parser
+
+
+def main(argv: list[str] | None = None) -> int:
+    args = make_parser().parse_args(argv)
 
     from .ui.app import TermSEApp
 
